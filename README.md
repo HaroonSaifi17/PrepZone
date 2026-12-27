@@ -1,16 +1,18 @@
 # PrepZone
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.1.0.
+![Angular](https://img.shields.io/badge/Angular-16324f?style=flat) ![TypeScript](https://img.shields.io/badge/TypeScript-126e65?style=flat) ![Tailwind](https://img.shields.io/badge/Tailwind-455a79?style=flat)
 
-## Development server
+A study dashboard for JEE and NEET practice tests, notes and results.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Getting started
 
-## Code scaffolding
+Run [PrepZoneApi](https://github.com/HaroonSaifi17/PrepZoneApi) on port 4040 for data and sign-in. Adjust `trinityApiUrl` in `src/environments/environment.ts` for a different address.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Install Bun and Node.js, then run the development server at [localhost:4200](http://localhost:4200).
 
-## Build
+```sh
+bun install --frozen-lockfile
+bun run start
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
+Use `bun run build` to compile the application.

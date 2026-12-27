@@ -23,11 +23,7 @@ export class NewStudentComponent implements OnInit {
 
   ngOnInit(): void {
     const state = this.router.lastSuccessfulNavigation?.extras.state;
-    this.name = state ? state?.['name'] : '';
-    setInterval(()=>{
-
-    console.log(this.prep)
-    },1000)
+    this.name = state?.['name'] ?? '';
   }
   nameValid(): void {
     const trimmedName = this.name.trim();
@@ -47,7 +43,7 @@ export class NewStudentComponent implements OnInit {
     const trimmedName = this.prep.trim();
 
     if (trimmedName === '') {
-      this.prepError = 'Please Select which exam you preparing for';
+      this.prepError = 'Please select your exam';
       this.valid = false;
     } else {
       this.prepError = '';
@@ -71,12 +67,11 @@ export class NewStudentComponent implements OnInit {
   }
 
   onSubmit(form: NgForm): void {
-    if (
-      this.valid &&
-      this.name !== ' ' &&
-      this.phoneNumber !== undefined &&
-      this.prep !== ''
-    ) {
+    this.nameValid();
+    this.phoneNumberValid();
+    this.prepValid();
+    this.valid = !this.nameError && !this.phoneNumberError && !this.prepError;
+    if (this.valid) {
       this.api.newStudentPost(form.value).subscribe(
         (response) => {
           this.router.navigate(['/student/dashboard/jee']);
@@ -85,10 +80,6 @@ export class NewStudentComponent implements OnInit {
           console.error('Error updating data:', error);
         },
       );
-    } else {
-      this.prepValid();
-      this.phoneNumberValid();
-      this.nameValid();
     }
   }
 }
