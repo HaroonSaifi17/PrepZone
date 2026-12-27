@@ -44,9 +44,15 @@ export class CarouselComponent implements OnInit {
         'From Aspirations to Achievements - Experience the Difference of Quality Education and Support',
     },
   ];
+  private timer?: number
+  ngOnDestroy(): void {
+    window.clearInterval(this.timer)
+  }
   ngOnInit(): void {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     if (this.autoScroll) {
-      setInterval(() => {
+      this.timer = window.setInterval(() => {
         this.onNextClick();
       }, 10000);
     }

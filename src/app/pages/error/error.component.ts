@@ -11,15 +11,16 @@ export class ErrorComponent implements OnInit {
   count:number=10
   constructor(private router: Router) {
     const state = this.router.getCurrentNavigation()?.extras.state
-    this.errorMsg = state ? state?.['errorMsg'] : ['Invalid Url']
+    this.errorMsg = state ? state?.['errorMsg'] : 'Invalid URL'
   }
+  private timer?: number
   ngOnInit(): void {
-    setTimeout(()=>{
-      this.navigateHome()
-    },10000)
-    setInterval(()=>{
-       this.count--;
-    },1000)
+    this.timer = window.setInterval(() => {
+      if (--this.count === 0) this.navigateHome()
+    }, 1000)
+  }
+  ngOnDestroy(): void {
+    window.clearInterval(this.timer)
   }
   navigateHome():void{
     this.router.navigate([''])
